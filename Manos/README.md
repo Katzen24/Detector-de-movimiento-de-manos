@@ -1,17 +1,29 @@
-# Detector de Movimiento de Manos con MediaPipe
+# Detector de manos con MediaPipe
 
-Este proyecto utiliza visión artificial para detectar y dibujar los puntos de referencia (landmarks) de las manos en tiempo real. Fue desarrollado como parte de mi portafolio para demostrar el dominio de Python, OpenCV y la contenedorización con Docker.
+Detección de manos en tiempo real con la webcam, usando MediaPipe y OpenCV. El programa dibuja los landmarks de cada mano sobre el video.
 
-## Tecnologías Utilizadas
-* **Python 3.11**: Lenguaje principal.
-* **MediaPipe**: Framework para soluciones de ML (Hand Tracking).
-* **OpenCV**: Procesamiento de video y visión artificial.
-* **Docker**: Para asegurar la portabilidad y reproducibilidad del entorno.
+## Tecnologías
 
-## Ejecución con Docker
+- Python 3.11
+- MediaPipe
+- OpenCV
+- Docker
 
-Para garantizar que el proyecto funcione en cualquier sistema sin conflictos de versiones, se incluye un archivo Dockerfile.
+## Ejecución
 
-### Construir la imagen:
 ```bash
+cd Manos
+pip install -r requirements.txt
+python Detector_de_Movimiento_Manos.py
+```
+
+Presiona `Esc` para cerrar la ventana. Si tu cámara no es la número 1, cambia `cv2.VideoCapture(1)` por `cv2.VideoCapture(0)` en el script.
+
+## Docker
+
+```bash
+cd Manos
 docker build -t detector-manos .
+```
+
+El contenedor necesita acceso a la cámara y a una pantalla para mostrar la ventana, así que es más sencillo correrlo de forma local.
